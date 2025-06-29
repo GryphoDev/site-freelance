@@ -1,14 +1,26 @@
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #202020;
+  --imperial-red: #f94144ff;
+  --orange-crayola: #f3722cff;
+  --carrot-orange: #f8961eff;
+  --coral: #f9844aff;
+  --saffron: #f9c74fff;
+  --pistachio: #90be6dff;
+  --zomp: #43aa8bff;
+  --dark-cyan: #4d908eff;
+  --paynes-gray: #577590ff;
+  --cerulean: #277da1ff;
+  --font-inter: var(--font-inter);
+  --font-poppins: var(--font-poppins);
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
 html,
 body {
@@ -17,11 +29,75 @@ body {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+  padding-top: 70px;
+  color: #523e50;
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #fdf4e2,
+    #f3dcb8,
+    #e3f1d8,
+    #d0eac8
+  );
+  font-family: var(--font-montserrat);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+
+/* h1,
+h2,
+h3 {
+  font-family: var(--font-poppins);
+} */
+
+h1 {
+  font-family: var(--font-righteous);
+}
+
+h2 {
+  font-size: 40px;
+}
+
+h3 {
+  font-size: 28px;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+h2,
+h3 {
+  text-shadow: 5px 5px 8px rgba(0, 0, 0, 0.196);
+}
+/* p {
+  font-size: 18px;
+} */
+
+ul {
+  list-style-type: none;
+}
+
+button {
+  font-family: var(--font-montserrat);
+  cursor: pointer;
+  letter-spacing: 2.5px;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  background-color: transparent;
+  border: 2px solid #f4a261;
+  color: #f4a261;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #f4a261;
+  color: white;
 }
 
 * {
@@ -35,8 +111,59 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+.hidden-before-animate {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Classe par défaut à appliquer avant l'apparition */
+.title-hidden {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+}
+
+/* Classe à ajouter quand l'élément est visible */
+.title-visible {
+  opacity: 1;
+  transform: translateY(0px) scale(1);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.invisible {
+  opacity: 0;
+}
+
+.visible {
+  opacity: 1;
+  transition: opacity 1.5s;
+}
+
+.borderAnimation {
+  animation: borderAnim 3s forwards;
+}
+
+@keyframes borderAnim {
+  0% {
+    background-position: bottom;
+  }
+  100% {
+    background-position: top;
+  }
+}
+
+.stroke.strokeAnimation {
+  animation: strokeKeyframe 1s forwards;
+  animation-delay: 1.6s;
+}
+
+@keyframes strokeKeyframe {
+  100% {
+    transform: translateX(-50%) scaleY(125);
+  }
+}
+
+/* @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
   }
-}
+} */

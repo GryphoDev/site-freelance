@@ -1,0 +1,110 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+  max-width: calc(50% + 50px);
+  height: 200px;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 15px;
+  text-align: center;
+}
+
+.icon {
+  border-radius: 10px;
+  transform: rotate(45deg);
+}
+
+.iconContainer {
+  position: relative;
+}
+
+.borderImage {
+  position: absolute;
+  top: -2.5px;
+  left: -2.5px;
+  border-radius: 13px;
+  width: 105px;
+  height: 105px;
+  transform: rotate(45deg);
+  overflow: hidden; /* Pour couper le débordement du background */
+}
+
+.borderBackground {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 150%;
+  height: 150%;
+  background-image: url("/borderImage.png");
+  background-position: bottom;
+  background-size: cover;
+  transform: rotate(-45deg); /* annule la rotation du parent */
+  transform-origin: center;
+  z-index: -1; /* pour placer derrière si besoin */
+}
+
+/* .iconContainer::after {
+  z-index: -1;
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%) scaleY(1);
+  transform-origin: top center;
+  width: 3px;
+  height: 1px;
+  background-color: #523e50;
+  transition: transform 0.3s ease;
+} */
+
+/* .iconContainer:hover::after {
+  transform: translateX(-50%) scaleY(125);
+} */
+
+.strokeInit {
+  z-index: -1;
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%) scaleY(1);
+  transform-origin: top center;
+  width: 3px;
+  height: 1px;
+  background-color: #523e50;
+  transition: transform 0.3s ease;
+}
+
+.left {
+  flex-direction: row-reverse;
+  align-self: flex-start;
+  margin-left: auto;
+}
+
+.right {
+  flex-direction: row;
+  align-self: flex-end;
+  margin-right: auto;
+  text-align: right;
+}
+
+.container.left .numberTextContainer {
+  flex-direction: row-reverse;
+}
+
+.numberTextContainer {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.number {
+  font-size: 100px;
+  font-weight: 100;
+  opacity: 0.3;
+}
